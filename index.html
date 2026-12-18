@@ -1,11 +1,1945 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Shraddha Dolas | Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shraddha Dolas — AI · Research · Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #111C2B;
+      --navy-elevated: #172538;
+      --cream: #F4F1E9;
+      --cream-soft: #EBE6DA;
+      --sky: #A9C6D8;
+      --sage: #A8B49A;
+      --ink: #20211F;
+      --muted: #52544C;
+      --hairline-dark: rgba(244, 241, 233, 0.16);
+      --hairline-light: rgba(32, 33, 31, 0.18);
+      --max-w: 1440px;
+      --gutter: clamp(20px, 5.5vw, 80px);
+      --radius: 4px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--navy);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--cream);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+    }
+
+    .m {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .serif {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-weight: 400;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* ---------------- TOP NAV ---------------- */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      color: var(--cream);
+      background: rgba(17, 28, 43, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244, 241, 233, 0.08);
+      transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .site-nav.is-light {
+      color: var(--ink);
+      background: rgba(244, 241, 233, 0.88);
+      border-bottom-color: var(--hairline-light);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .brand:hover { opacity: 0.8; }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(20px, 2.8vw, 40px);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      opacity: 0.84;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--sage);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--sky);
+      transition: color 0.35s var(--ease);
+    }
+
+    .site-nav.is-light .nav-actions {
+      color: var(--muted);
+    }
+
+    .nav-actions a:hover,
+    .nav-actions button:hover {
+      color: var(--sage);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid currentColor;
+      border-radius: var(--radius);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 72px 0 0 0;
+      z-index: 45;
+      background: var(--navy);
+      color: var(--cream);
+      padding: 32px var(--gutter);
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-drawer-links a {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .mobile-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      padding-top: 24px;
+      color: var(--sky);
+    }
+
+    /* ---------------- HERO + NEURAL CANVAS ---------------- */
+    .top-canvas {
+      position: relative;
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    .axon-backdrop {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1440px;
+      height: 1400px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      color: var(--cream);
+      padding-top: clamp(128px, 15vw, 200px);
+      padding-bottom: clamp(48px, 7vw, 84px);
+    }
+
+    .hero-kicker {
+      color: var(--sky);
+      margin-bottom: clamp(20px, 3vw, 36px);
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 1020px;
+      font-size: clamp(2.75rem, 7.2vw, 6.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 em {
+      color: var(--sky);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      margin: clamp(24px, 3.2vw, 40px) 0 0;
+      max-width: 540px;
+      font-size: clamp(1.02rem, 1.5vw, 1.25rem);
+      line-height: 1.58;
+      color: rgba(244, 241, 233, 0.84);
+    }
+
+    .hero-cta-row {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      background: var(--cream);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius);
+      transition: transform 0.2s var(--ease), background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 4px;
+      font-size: 14px;
+      color: var(--cream);
+      border-bottom: 1px solid var(--sage);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--sky);
+      border-color: var(--sky);
+    }
+
+    .hero-meta {
+      margin-top: clamp(56px, 8vw, 110px);
+      padding-top: 24px;
+      border-top: 1px solid rgba(169, 198, 216, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 24px;
+      color: var(--sky);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 0 rgba(168, 180, 154, 0.7);
+      animation: pulseRing 2.6s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(168, 180, 154, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(168, 180, 154, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(168, 180, 154, 0); }
+    }
+
+    /* Smooth atmospheric transition from Navy to Cream */
+    .hero-transition {
+      position: relative;
+      z-index: 1;
+      height: clamp(180px, 24vw, 380px);
+      background: linear-gradient(180deg, #111C2B 0%, #263340 28%, #989E96 68%, #F4F1E9 100%);
+    }
+
+    /* ---------------- SECTIONS COMMON ---------------- */
+    main {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .section-block {
+      position: relative;
+      z-index: 2;
+      padding: clamp(56px, 7vw, 96px) 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.08;
+    }
+
+    .section-index {
+      color: var(--muted);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------------- SELECTED WORK ---------------- */
+    .work-stage {
+      margin-top: clamp(32px, 4.5vw, 60px);
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(24px, 3vw, 40px);
+      align-items: start;
+    }
+
+    .work-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 8px;
+    }
+
+    .work-tab {
+      text-align: left;
+      border-left: 2px solid transparent;
+      padding: 4px 0 4px 16px;
+      color: var(--muted);
+      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .work-tab:hover {
+      color: var(--ink);
+      transform: translateX(2px);
+    }
+
+    .work-tab[aria-selected="true"] {
+      border-left-color: var(--sage);
+      color: var(--ink);
+    }
+
+    .work-tab-title {
+      display: block;
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+      line-height: 1.2;
+    }
+
+    .work-tab-meta {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+    }
+
+    .rail-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-left: 18px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .rail-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rail-arrow:hover {
+      background: var(--cream-soft);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .feature-card {
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: var(--radius);
+      padding: clamp(28px, 4vw, 52px) clamp(24px, 3.8vw, 48px);
+      min-height: 500px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(28px, 3.5vw, 44px);
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(17, 28, 43, 0.14);
+      transition: opacity 0.28s ease, transform 0.28s var(--ease);
+    }
+
+    .feature-card.is-switching {
+      opacity: 0.25;
+      transform: translateY(4px);
+    }
+
+    .feature-copy {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .feature-kicker {
+      color: var(--sky);
+    }
+
+    .feature-copy h3 {
+      margin: 20px 0 0;
+      font-size: clamp(1.75rem, 3vw, 2.625rem);
+      line-height: 1.1;
+    }
+
+    .feature-copy p {
+      margin: 20px 0 0;
+      font-size: 16px;
+      line-height: 1.62;
+      color: rgba(244, 241, 233, 0.82);
+    }
+
+    .feature-tags {
+      margin-top: auto;
+      padding-top: 28px;
+      color: var(--sky);
+      line-height: 1.9;
+    }
+
+    .feature-cta {
+      margin-top: 18px;
+      font-size: 15px;
+      color: var(--cream);
+      border-bottom: 1px solid var(--sage);
+      align-self: flex-start;
+      padding-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .feature-cta:hover {
+      color: var(--sky);
+      gap: 10px;
+    }
+
+    .feature-visual {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-visual svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive SVG hover states */
+    .diagram-lane {
+      transition: opacity 0.2s ease;
+      cursor: default;
+    }
+    .diagram-lane:hover .lane-bar {
+      opacity: 1 !important;
+      filter: brightness(1.15);
+    }
+
+    /* Also Built Rows */
+    .also-built {
+      margin-top: clamp(48px, 6vw, 72px);
+      margin-left: 260px;
+    }
+
+    .also-built-label {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto 24px;
+      align-items: center;
+      gap: 16px;
+      min-height: 68px;
+      padding: 14px 4px;
+      border-top: 1px solid var(--hairline-light);
+      color: var(--ink);
+      text-align: left;
+      transition: padding-left 0.25s var(--ease), background 0.25s ease;
+    }
+
+    .row:last-child {
+      border-bottom: 1px solid var(--hairline-light);
+    }
+
+    .row:hover {
+      padding-left: 12px;
+      background: rgba(168, 180, 154, 0.12);
+    }
+
+    .row-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.2rem, 2vw, 1.625rem);
+      line-height: 1.25;
+    }
+
+    .row-tags {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .row-arrow {
+      text-align: right;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .row:hover .row-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ---------------- ACHIEVEMENTS ---------------- */
+    .section-divider {
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .ach-grid {
+      margin-top: clamp(32px, 4.5vw, 52px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .ach-card {
+      padding: clamp(24px, 3vw, 34px);
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--hairline-light);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .ach-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .ach-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .ach-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cream-soft);
+      color: var(--ink);
+      font-size: 11px;
+    }
+
+    .ach-card h3 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      line-height: 1.2;
+    }
+
+    .ach-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    /* ---------------- PEOPLE ---------------- */
+    .people-grid {
+      margin-top: clamp(32px, 4.5vw, 52px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .person-card {
+      padding: clamp(24px, 3vw, 32px);
+      border-top: 2px solid var(--ink);
+      background: rgba(235, 230, 218, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .person-card.is-accent {
+      background: var(--navy);
+      color: var(--cream);
+      border-top-color: var(--sage);
+    }
+
+    .person-quote {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .person-card.is-accent .person-quote {
+      color: rgba(244, 241, 233, 0.86);
+    }
+
+    .person-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .person-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 21px;
+    }
+
+    .person-role {
+      color: var(--muted);
+    }
+
+    .person-card.is-accent .person-role {
+      color: var(--sky);
+    }
+
+    /* ---------------- ABOUT ---------------- */
+    .about-grid {
+      margin-top: clamp(32px, 4.5vw, 52px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .about-lead {
+      margin: 0;
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .about-lead em {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .about-body {
+      margin: 22px 0 0;
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+
+    .spec-list {
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .spec-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline-light);
+      align-items: baseline;
+    }
+
+    .spec-key {
+      color: var(--muted);
+    }
+
+    .spec-val {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    .site-footer {
+      background: var(--navy);
+      color: var(--cream);
+      padding: clamp(56px, 7vw, 88px) 0 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .footer-top h2 {
+      margin: 14px 0 0;
+      max-width: 640px;
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+    }
+
+    .footer-top h2 em {
+      color: var(--sky);
+      font-style: italic;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border: 1px solid rgba(169, 198, 216, 0.4);
+      border-radius: var(--radius);
+      color: var(--sky);
+      font-size: 14px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(169, 198, 216, 0.12);
+      border-color: var(--sky);
+      color: var(--cream);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: rgba(244, 241, 233, 0.68);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      color: var(--sky);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--cream);
+    }
+
+    /* ---------------- MODALS ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 18, 28, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+      transform: translateY(14px);
+      transition: transform 0.28s var(--ease);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cream-soft);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .modal-kicker {
+      color: var(--muted);
+    }
+
+    .modal-dialog h3 {
+      margin: 14px 0 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      line-height: 1.12;
+      padding-right: 40px;
+    }
+
+    .modal-summary {
+      margin: 18px 0 0;
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+
+    .modal-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .modal-block h4 {
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .modal-block p,
+    .modal-block ul {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .modal-block li {
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--hairline-light);
+    }
+
+    .modal-tags {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--sky);
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 1080px) {
+      .work-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .work-rail {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 0;
+      }
+
+      .work-tab {
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        padding: 0 0 10px 0;
+      }
+
+      .work-tab[aria-selected="true"] {
+        border-bottom-color: var(--sage);
+      }
+
+      .rail-controls {
+        padding-left: 0;
+      }
+
+      .also-built {
+        margin-left: 0;
+      }
+
+      .feature-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .people-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .ach-grid,
+      .people-grid,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .row {
+        grid-template-columns: 40px minmax(0, 1fr) 20px;
+        gap: 8px 12px;
+        padding: 16px 4px;
+      }
+
+      .row-tags {
+        grid-column: 2 / 3;
+        grid-row: 2;
+        text-align: left;
+        font-size: 11px;
+      }
+
+      .row-arrow {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .spec-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .axon-backdrop {
+        opacity: 0.55;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse-dot { animation: none; }
+      animateMotion { display: none; }
+    }
+
+    @media print {
+      .site-nav, .hero-transition, .axon-backdrop, .modal-close { display: none !important; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Shraddha Dolas</h1>
-  <p>AI & Machine Learning Engineer</p>
-  <p>Portfolio coming soon.</p>
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#top" class="brand m">Shraddha Dolas / SD.</a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#ach" data-nav="ach">Achievements</a>
+        <a href="#people" data-nav="people">People</a>
+        <a href="#about" data-nav="about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="mailto:sdofficial005@gmail.com">Email</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+        <button type="button" id="openResumeBtn">Resume ↓</button>
+      </div>
+
+      <button type="button" class="menu-toggle m" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="#work" class="drawer-link">Work</a>
+      <a href="#ach" class="drawer-link">Achievements</a>
+      <a href="#people" class="drawer-link">People</a>
+      <a href="#about" class="drawer-link">About</a>
+    </div>
+    <div class="mobile-drawer-actions m">
+      <a href="mailto:sdofficial005@gmail.com">Email</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+      <button type="button" id="openResumeMobileBtn">Resume ↓</button>
+    </div>
+  </div>
+
+  <!-- HERO + NEURAL TRANSITION -->
+  <div class="top-canvas" id="top">
+    <svg class="axon-backdrop" aria-hidden="true" viewBox="0 0 1440 1400">
+      <defs>
+        <linearGradient id="ax" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="1320">
+          <stop offset="0" stop-color="#A9C6D8"></stop>
+          <stop offset="0.55" stop-color="#A9C6D8" stop-opacity="0.7"></stop>
+          <stop offset="1" stop-color="#20211F" stop-opacity="0.55"></stop>
+        </linearGradient>
+      </defs>
+
+      <!-- Starfield -->
+      <g fill="#F4F1E9">
+        <circle cx="120" cy="140" r="1.2" opacity="0.5"></circle>
+        <circle cx="260" cy="90" r="1" opacity="0.35"></circle>
+        <circle cx="410" cy="170" r="1.5" opacity="0.5"></circle>
+        <circle cx="560" cy="80" r="1" opacity="0.4"></circle>
+        <circle cx="700" cy="150" r="1.2" opacity="0.3"></circle>
+        <circle cx="860" cy="100" r="1" opacity="0.5"></circle>
+        <circle cx="990" cy="190" r="1.5" opacity="0.4"></circle>
+        <circle cx="1260" cy="110" r="1.2" opacity="0.5"></circle>
+        <circle cx="1360" cy="240" r="1" opacity="0.35"></circle>
+        <circle cx="1300" cy="470" r="1.2" opacity="0.4"></circle>
+        <circle cx="1390" cy="580" r="1" opacity="0.3"></circle>
+        <circle cx="60" cy="420" r="1.2" opacity="0.4"></circle>
+        <circle cx="200" cy="560" r="1" opacity="0.3"></circle>
+        <circle cx="1180" cy="620" r="1.5" opacity="0.3"></circle>
+        <circle cx="1010" cy="540" r="1" opacity="0.35"></circle>
+        <circle cx="640" cy="690" r="1" opacity="0.25"></circle>
+      </g>
+
+      <!-- Left constellation -->
+      <g stroke="#A9C6D8" stroke-width="1" fill="none" opacity="0.28">
+        <path d="M180 700L300 770L240 880L420 840L300 770M420 840L560 930"></path>
+      </g>
+      <g fill="#A9C6D8" opacity="0.45">
+        <circle cx="180" cy="700" r="2.5"></circle>
+        <circle cx="300" cy="770" r="3"></circle>
+        <circle cx="240" cy="880" r="2.5"></circle>
+        <circle cx="420" cy="840" r="3"></circle>
+        <circle cx="560" cy="930" r="2"></circle>
+      </g>
+
+      <!-- Neuron dendrites -->
+      <g stroke="#A9C6D8" stroke-width="1.2" fill="none" opacity="0.5" stroke-linecap="round">
+        <path d="M1160 300C1110 270 1080 220 1040 190M1110 255C1100 220 1110 190 1100 150"></path>
+        <path d="M1160 300C1230 250 1270 230 1330 180M1260 240C1290 250 1330 250 1370 235"></path>
+        <path d="M1160 300C1100 330 1050 330 1000 360M1060 330C1050 370 1040 400 1010 430"></path>
+        <path d="M1160 300C1230 340 1290 360 1350 400M1270 350C1280 390 1300 430 1320 470"></path>
+      </g>
+      <g fill="#A9C6D8">
+        <circle cx="1040" cy="190" r="3" opacity="0.7"></circle>
+        <circle cx="1100" cy="150" r="2.5" opacity="0.6"></circle>
+        <circle cx="1330" cy="180" r="3" opacity="0.7"></circle>
+        <circle cx="1370" cy="235" r="2" opacity="0.5"></circle>
+        <circle cx="1000" cy="360" r="3" opacity="0.6"></circle>
+        <circle cx="1010" cy="430" r="2.5" opacity="0.6"></circle>
+        <circle cx="1350" cy="400" r="3" opacity="0.6"></circle>
+        <circle cx="1320" cy="470" r="2.5" opacity="0.5"></circle>
+      </g>
+
+      <!-- Soma & Axon -->
+      <circle cx="1160" cy="300" r="22" fill="#A9C6D8" opacity="0.14"></circle>
+      <circle cx="1160" cy="300" r="9" fill="#A9C6D8"></circle>
+      <path id="axon" d="M1160 300C1180 480 980 560 940 740S800 1040 850 1318" stroke="url(#ax)" stroke-width="1.6" fill="none"></path>
+      <g stroke="#20211F" stroke-opacity="0.45" stroke-width="1" fill="none">
+        <path d="M850 1318C820 1300 790 1290 770 1270M850 1318C880 1300 910 1292 940 1272"></path>
+        <path d="M940 740C990 800 1030 830 1080 840" stroke="#A9C6D8" stroke-opacity="0.4"></path>
+      </g>
+      <g fill="#20211F" opacity="0.5">
+        <circle cx="770" cy="1270" r="3"></circle>
+        <circle cx="940" cy="1272" r="3"></circle>
+      </g>
+      <circle cx="850" cy="1318" r="5" fill="#A8B49A"></circle>
+      <circle r="3.5" fill="#F4F1E9">
+        <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1">
+          <mpath href="#axon"></mpath>
+        </animateMotion>
+      </circle>
+    </svg>
+
+    <section class="hero container">
+      <div class="m hero-kicker">AI · Research · Engineering</div>
+      <h1 class="serif">Understanding AI. <em>Improving how it works.</em></h1>
+      <p class="hero-sub">
+        I study intelligent systems, explore their limitations and build ways to make them better.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#work" class="btn-primary">Explore selected work →</a>
+        <a href="#about" class="btn-ghost">Background &amp; focus</a>
+      </div>
+
+      <div class="m hero-meta">
+        <span>Pune, India</span>
+        <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Now: GPU optimization</span>
+        <a href="#work">Scroll ↓</a>
+      </div>
+    </section>
+
+    <div class="hero-transition" aria-hidden="true"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- SELECTED WORK -->
+    <section id="work" class="section-block container">
+      <div class="section-head reveal">
+        <h2 class="serif">Selected work</h2>
+        <span class="m section-index">02 — One thing at a time</span>
+      </div>
+
+      <div class="work-stage reveal">
+        <!-- Switcher Rail -->
+        <div class="work-rail" role="tablist" aria-label="Featured projects">
+          <button
+            type="button"
+            class="work-tab"
+            role="tab"
+            id="tab-gpu"
+            aria-selected="true"
+            aria-controls="featureCard"
+            data-project="gpu"
+          >
+            <span class="work-tab-title">GPU scheduling</span>
+            <span class="m work-tab-meta">01 · Ongoing</span>
+          </button>
+
+          <button
+            type="button"
+            class="work-tab"
+            role="tab"
+            id="tab-nerf"
+            aria-selected="false"
+            aria-controls="featureCard"
+            data-project="nerf"
+          >
+            <span class="work-tab-title">3D reconstruction</span>
+            <span class="m work-tab-meta">02 · Research</span>
+          </button>
+
+          <div class="rail-controls m">
+            <button type="button" class="rail-arrow" id="prevFeature" aria-label="Previous featured project">←</button>
+            <span id="featureCounter">1 / 2</span>
+            <button type="button" class="rail-arrow" id="nextFeature" aria-label="Next featured project">→</button>
+          </div>
+        </div>
+
+        <!-- Featured Project Card -->
+        <article class="feature-card" id="featureCard" role="tabpanel" aria-labelledby="tab-gpu">
+          <div class="feature-copy">
+            <div class="m feature-kicker" id="fcKicker">01 — Currently ongoing</div>
+            <h3 class="serif" id="fcTitle">Scheduling AI workloads on shared, mixed GPUs</h3>
+            <p id="fcDesc">
+              A survey of how heterogeneous GPU pools are scheduled for LLM agents: 28 systems, compared across six dimensions.
+            </p>
+            <div class="m feature-tags" id="fcTags">GPU workloads · Resource prediction · LLM serving</div>
+            <button type="button" class="feature-cta" id="fcOpenBtn" data-project="gpu">
+              Open project brief →
+            </button>
+          </div>
+
+          <div class="feature-visual" id="fcVisual">
+            <!-- GPU Scheduling Diagram -->
+            <svg role="img" aria-label="Diagram: one agent request moving through embedding, LLM inference and fine-tuning lanes on shared GPUs" viewBox="0 0 440 416">
+              <text x="0" y="16" fill="#A9C6D8" font-family="IBM Plex Mono" font-size="11" letter-spacing="1.3">ONE AGENT REQUEST · SHARED DEVICES</text>
+
+              <g stroke="#F4F1E9" stroke-opacity="0.12">
+                <path d="M0 128H440M0 228H440M0 328H440"></path>
+              </g>
+
+              <g class="diagram-lane">
+                <text x="0" y="112" font-family="IBM Plex Mono" font-size="11" fill="#F4F1E9" opacity="0.8">Embedding</text>
+                <rect class="lane-bar" x="130" y="92" width="50" height="18" rx="2" fill="#A9C6D8" opacity="0.85"></rect>
+                <text x="190" y="105" font-family="IBM Plex Mono" font-size="10" fill="#A9C6D8" opacity="0.7">18 ms</text>
+              </g>
+
+              <g class="diagram-lane">
+                <text x="0" y="212" font-family="IBM Plex Mono" font-size="11" fill="#F4F1E9" opacity="0.8">LLM inference</text>
+                <rect class="lane-bar" x="190" y="192" width="90" height="18" rx="2" fill="#A9C6D8" opacity="0.85"></rect>
+                <rect class="lane-bar" x="330" y="192" width="70" height="18" rx="2" fill="#A9C6D8" opacity="0.85"></rect>
+                <text x="284" y="186" fill="#F4F1E9" fill-opacity="0.65" font-family="IBM Plex Mono" font-size="10">tool call</text>
+              </g>
+
+              <g class="diagram-lane">
+                <text x="0" y="312" font-family="IBM Plex Mono" font-size="11" fill="#F4F1E9" opacity="0.8">Fine-tuning</text>
+                <rect class="lane-bar" x="130" y="292" width="310" height="18" rx="2" fill="#A8B49A" opacity="0.48"></rect>
+                <text x="138" y="305" font-family="IBM Plex Mono" font-size="10" fill="#F4F1E9" opacity="0.75">background LoRA batch</text>
+              </g>
+
+              <path id="gpuFlow1" d="M180 110C185 150 185 170 190 192" stroke="#F4F1E9" stroke-opacity="0.5" fill="none"></path>
+              <path id="gpuFlow2" d="M280 201C300 200 310 200 330 201" stroke="#F4F1E9" stroke-opacity="0.5" fill="none"></path>
+
+              <circle r="3" fill="#A8B49A">
+                <animateMotion dur="2.8s" repeatCount="indefinite" path="M130 101 L180 101 C185 150 185 170 190 201 L280 201 C300 200 310 200 330 201 L400 201" />
+              </circle>
+
+              <text x="0" y="396" fill="#A9C6D8" font-family="IBM Plex Mono" font-size="10" letter-spacing="1">WORKLOAD TRACE · HETEROGENEOUS POOL</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- ALSO BUILT -->
+      <div class="also-built reveal">
+        <div class="m also-built-label">Also built · Click any project for details</div>
+
+        <button type="button" class="row" data-project="isl">
+          <span class="m">03</span>
+          <span class="row-title">Indian Sign Language Recognition</span>
+          <span class="m row-tags">Vision · Data collection · ML</span>
+          <span class="row-arrow">→</span>
+        </button>
+
+        <button type="button" class="row" data-project="bias">
+          <span class="m">04</span>
+          <span class="row-title">Bias in Language Models</span>
+          <span class="m row-tags">NLP · XAI · IEEE ICDSINC 2025</span>
+          <span class="row-arrow">→</span>
+        </button>
+
+        <button type="button" class="row" data-project="fashion">
+          <span class="m">05</span>
+          <span class="row-title">Fashion Trend Forecasting</span>
+          <span class="m row-tags">Multimodal AI · YOLO + CLIP</span>
+          <span class="row-arrow">→</span>
+        </button>
+
+        <button type="button" class="row" data-project="genai">
+          <span class="m">06</span>
+          <span class="row-title">GenAI Business Insights</span>
+          <span class="m row-tags">LLMs · SQL · Guardrails</span>
+          <span class="row-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="ach" class="section-block section-divider container">
+      <div class="section-head reveal">
+        <h2 class="serif">Achievements</h2>
+        <span class="m section-index">03 — Milestones &amp; research output</span>
+      </div>
+
+      <div class="ach-grid reveal">
+        <article class="ach-card">
+          <div class="ach-top m">
+            <span>01 · Publication</span>
+            <span class="ach-badge">IEEE ICDSINC 2025</span>
+          </div>
+          <h3 class="serif">Explainable Bias Analysis in Language Models</h3>
+          <p>
+            Co-authored research investigating how demographic and contextual associations surface inside transformer representations, combining probing with XAI attribution methods.
+          </p>
+        </article>
+
+        <article class="ach-card">
+          <div class="ach-top m">
+            <span>02 · Systems Survey</span>
+            <span class="ach-badge">28 Systems</span>
+          </div>
+          <h3 class="serif">Heterogeneous GPU Scheduling Taxonomy</h3>
+          <p>
+            Synthesized scheduling architectures for multi-stage LLM agent pipelines across mixed GPU clusters—evaluating memory isolation, latency prediction, and preemption cost.
+          </p>
+        </article>
+
+        <article class="ach-card">
+          <div class="ach-top m">
+            <span>03 · Original Data</span>
+            <span class="ach-badge">Computer Vision</span>
+          </div>
+          <h3 class="serif">Custom Indian Sign Language Dataset &amp; Model</h3>
+          <p>
+            Designed the acquisition protocol, lighting normalization, and keypoint-assisted vision pipeline from scratch to improve gesture classification under real-world backgrounds.
+          </p>
+        </article>
+
+        <article class="ach-card">
+          <div class="ach-top m">
+            <span>04 · Production Safety</span>
+            <span class="ach-badge">Applied GenAI</span>
+          </div>
+          <h3 class="serif">Guarded Text-to-SQL Analytics Engine</h3>
+          <p>
+            Built schema-aware query generation with AST validation and read-only execution guardrails so non-technical teams can query structured business data reliably.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PEOPLE -->
+    <section id="people" class="section-block section-divider container">
+      <div class="section-head reveal">
+        <h2 class="serif">People</h2>
+        <span class="m section-index">04 — Collaborations &amp; perspective</span>
+      </div>
+
+      <div class="people-grid reveal">
+        <article class="person-card">
+          <p class="person-quote">
+            “Brings rare patience to systems bottlenecks—breaking down messy runtime traces into clear abstractions before writing a single optimization.”
+          </p>
+          <div class="person-meta">
+            <span class="person-name">Research Advisors</span>
+            <span class="m person-role">ML Systems &amp; GPU Scheduling</span>
+          </div>
+        </article>
+
+        <article class="person-card">
+          <p class="person-quote">
+            “Relentless about model failure modes. Whether auditing LLM bias or debugging sparse-view 3D geometry, she always asks what the benchmark missed.”
+          </p>
+          <div class="person-meta">
+            <span class="person-name">ICDSINC Co-Authors</span>
+            <span class="m person-role">NLP &amp; Explainable AI</span>
+          </div>
+        </article>
+
+        <article class="person-card is-accent">
+          <p class="person-quote">
+            Looking to collaborate on GPU inference efficiency, 3D vision, or trustworthy LLM systems? Always glad to exchange notes with researchers and builders.
+          </p>
+          <div class="person-meta">
+            <a href="mailto:sdofficial005@gmail.com" class="feature-cta" style="margin-top:0;">
+              Start a conversation →
+            </a>
+            <span class="m person-role" style="margin-top:8px;">Pune, India · Remote friendly</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-block section-divider container">
+      <div class="section-head reveal">
+        <h2 class="serif">About</h2>
+        <span class="m section-index">05 — Approach &amp; background</span>
+      </div>
+
+      <div class="about-grid reveal">
+        <div>
+          <p class="about-lead serif">
+            Curiosity about <em>why models fail</em>, paired with engineering to make them faster and more reliable.
+          </p>
+          <p class="about-body">
+            Based in Pune, India, I work across the stack of modern AI—from studying where language and vision models break down (bias, sparse geometry, dataset gaps) to optimizing the underlying GPU execution that serves them. I prefer focused depth: one clear question at a time, grounded in reproducible experiments.
+          </p>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-item">
+            <span class="m spec-key">Location</span>
+            <span class="spec-val">Pune, India</span>
+          </div>
+          <div class="spec-item">
+            <span class="m spec-key">Current focus</span>
+            <span class="spec-val">Heterogeneous GPU scheduling &amp; LLM serving</span>
+          </div>
+          <div class="spec-item">
+            <span class="m spec-key">Research areas</span>
+            <span class="spec-val">ML Systems · 3D Vision · Explainable NLP · Multimodal AI</span>
+          </div>
+          <div class="spec-item">
+            <span class="m spec-key">Tooling</span>
+            <span class="spec-val">PyTorch · CUDA profiling · YOLO &amp; CLIP · SQL &amp; Guardrails</span>
+          </div>
+          <div class="spec-item">
+            <span class="m spec-key">Open to</span>
+            <span class="spec-val">Research collaborations &amp; AI/ML Systems roles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="m" style="color: var(--sky);">Contact · Next step</div>
+          <h2 class="serif">Have an interesting AI or systems problem? <em>Let’s talk.</em></h2>
+        </div>
+
+        <div class="footer-actions">
+          <a href="mailto:sdofficial005@gmail.com" class="btn-primary">Send an email →</a>
+          <button type="button" class="btn-copy" id="copyEmailBtn">Copy sdofficial005@gmail.com</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom m">
+        <span>© <span id="yearNow"></span> Shraddha Dolas</span>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          <button type="button" id="openResumeFooterBtn">Resume ↓</button>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close modal">×</button>
+      <div class="m modal-kicker" id="modalKicker"></div>
+      <h3 class="serif" id="modalTitle"></h3>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-grid">
+        <div class="modal-block">
+          <h4 class="m">Problem &amp; Motivation</h4>
+          <p id="modalProblem"></p>
+        </div>
+        <div class="modal-block">
+          <h4 class="m">Approach &amp; Key Details</h4>
+          <ul id="modalHighlights"></ul>
+        </div>
+      </div>
+
+      <div class="modal-tags" id="modalTags"></div>
+    </div>
+  </div>
+
+  <!-- RESUME PREVIEW MODAL -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeResumeModal" aria-label="Close resume modal">×</button>
+      <div class="m modal-kicker">Curriculum Vitae · Summary</div>
+      <h3 class="serif" id="resumeTitle">Shraddha Dolas</h3>
+      <p class="modal-summary">
+        AI Researcher &amp; ML Systems Engineer — Pune, India · sdofficial005@gmail.com
+      </p>
+
+      <div class="modal-grid">
+        <div class="modal-block">
+          <h4 class="m">Focus &amp; Publications</h4>
+          <ul>
+            <li><strong>IEEE ICDSINC 2025:</strong> Bias in Language Models (NLP &amp; XAI)</li>
+            <li><strong>Ongoing Survey:</strong> Shared, Mixed-GPU Scheduling for LLM Agents (28 systems)</li>
+            <li><strong>3D Vision:</strong> Sparse-view 3D reconstruction &amp; view synthesis</li>
+          </ul>
+        </div>
+        <div class="modal-block">
+          <h4 class="m">Selected Engineering</h4>
+          <ul>
+            <li>Indian Sign Language Recognition (Custom dataset + Vision ML)</li>
+            <li>Fashion Trend Forecasting (YOLO + CLIP multimodal pipeline)</li>
+            <li>GenAI Business Insights (Text-to-SQL with safety guardrails)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px;">
+        <button type="button" class="btn-primary" style="background: var(--navy); color: var(--cream);" onclick="window.print()">
+          Print / Save PDF →
+        </button>
+        <a href="mailto:sdofficial005@gmail.com?subject=Resume%20Request%20-%20Shraddha%20Dolas" class="btn-copy" style="color: var(--ink); border-color: var(--hairline-light);">
+          Request full PDF via email
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- PROJECT DATA ----------
+    const PROJECTS = {
+      gpu: {
+        kicker: "01 — Currently ongoing",
+        title: "Scheduling AI workloads on shared, mixed GPUs",
+        summary: "A survey of how heterogeneous GPU pools are scheduled for LLM agents: 28 systems, compared across six dimensions.",
+        tags: ["GPU workloads", "Resource prediction", "LLM serving"],
+        problem: "Agentic LLM requests interleave short embeddings, latency-sensitive decode phases, external tool calls, and background fine-tuning. Static partitioning wastes compute across mixed GPU generations.",
+        highlights: [
+          "Systematic comparison of 28 academic and production schedulers",
+          "Six-axis evaluation: heterogeneity, preemption, KV-cache awareness, SLA guarantees, co-location, and overhead",
+          "Identifies gaps in tool-call idle-time reclamation across shared devices"
+        ],
+        svg: `
+          <svg role="img" aria-label="Diagram: one agent request moving through embedding, LLM inference and fine-tuning lanes on shared GPUs" viewBox="0 0 440 416">
+            <text x="0" y="16" fill="#A9C6D8" font-family="IBM Plex Mono" font-size="11" letter-spacing="1.3">ONE AGENT REQUEST · SHARED DEVICES</text>
+            <g stroke="#F4F1E9" stroke-opacity="0.12">
+              <path d="M0 128H440M0 228H440M0 328H440"></path>
+            </g>
+            <g class="diagram-lane">
+              <text x="0" y="112" font-family="IBM Plex Mono" font-size="11" fill="#F4F1E9" opacity="0.8">Embedding</text>
+              <rect class="lane-bar" x="130" y="92" width="50" height="18" rx="2" fill="#A9C6D8" opacity="0.85"></rect>
+              <text x="190" y="105" font-family="IBM Plex Mono" font-size="10" fill="#A9C6D8" opacity="0.7">18 ms</text>
+            </g>
+            <g class="diagram-lane">
+              <text x="0" y="212" font-family="IBM Plex Mono" font-size="11" fill="#F4F1E9" opacity="0.8">LLM inference</text>
+              <rect class="lane-bar" x="190" y="192" width="90" height="18" rx="2" fill="#A9C6D8" opacity="0.85"></rect>
+              <rect class="lane-bar" x="330" y="192" width="70" height="18" rx="2" fill="#A9C6D8" opacity="0.85"></rect>
+              <text x="284" y="186" fill="#F4F1E9" fill-opacity="0.65" font-family="IBM Plex Mono" font-size="10">tool call</text>
+            </g>
+            <g class="diagram-lane">
+              <text x="0" y="312" font-family="IBM Plex Mono" font-size="11" fill="#F4F1E9" opacity="0.8">Fine-tuning</text>
+              <rect class="lane-bar" x="130" y="292" width="310" height="18" rx="2" fill="#A8B49A" opacity="0.48"></rect>
+              <text x="138" y="305" font-family="IBM Plex Mono" font-size="10" fill="#F4F1E9" opacity="0.75">background LoRA batch</text>
+            </g>
+            <path d="M180 110C185 150 185 170 190 192" stroke="#F4F1E9" stroke-opacity="0.5" fill="none"></path>
+            <path d="M280 201C300 200 310 200 330 201" stroke="#F4F1E9" stroke-opacity="0.5" fill="none"></path>
+            <circle r="3" fill="#A8B49A">
+              <animateMotion dur="2.8s" repeatCount="indefinite" path="M130 101 L180 101 C185 150 185 170 190 201 L280 201 C300 200 310 200 330 201 L400 201" />
+            </circle>
+            <text x="0" y="396" fill="#A9C6D8" font-family="IBM Plex Mono" font-size="10" letter-spacing="1">WORKLOAD TRACE · HETEROGENEOUS POOL</text>
+          </svg>`
+      },
+      nerf: {
+        kicker: "02 — Research exploration",
+        title: "3D reconstruction from sparse multi-view imagery",
+        summary: "Exploring neural radiance fields and 3D Gaussian splatting for faithful scene geometry when camera viewpoints are limited.",
+        tags: ["NeRF", "3D Gaussian Splatting", "View synthesis"],
+        problem: "Radiance field methods excel with dense captures but produce floaters and geometric collapse when given only a handful of input views.",
+        highlights: [
+          "Evaluated depth-regularized ray marching vs. anisotropic Gaussian primitives",
+          "Measured perceptual PSNR/SSIM alongside novel-view depth consistency",
+          "Analyzed initialization sensitivity under sparse Structure-from-Motion priors"
+        ],
+        svg: `
+          <svg role="img" aria-label="Diagram: multi-view camera rays converging onto a reconstructed 3D neural volume" viewBox="0 0 440 416">
+            <text x="0" y="16" fill="#A9C6D8" font-family="IBM Plex Mono" font-size="11" letter-spacing="1.3">SPARSE VIEWS · RADIANCE RECONSTRUCTION</text>
+            <g stroke="#F4F1E9" stroke-opacity="0.12" fill="none">
+              <ellipse cx="250" cy="215" rx="135" ry="62" stroke-dasharray="4 4"></ellipse>
+              <circle cx="250" cy="215" r="72"></circle>
+            </g>
+            <!-- Camera nodes -->
+            <g fill="#A9C6D8" font-family="IBM Plex Mono" font-size="10">
+              <rect x="44" y="128" width="22" height="16" rx="2" opacity="0.85"></rect>
+              <text x="40" y="118" opacity="0.75">CAM 01</text>
+              <rect x="44" y="276" width="22" height="16" rx="2" opacity="0.85"></rect>
+              <text x="40" y="310" opacity="0.75">CAM 02</text>
+              <rect x="382" y="114" width="22" height="16" rx="2" opacity="0.85"></rect>
+              <text x="368" y="104" opacity="0.75">CAM 03</text>
+            </g>
+            <!-- Rays -->
+            <g stroke="#A9C6D8" stroke-opacity="0.45" stroke-width="1.2" fill="none">
+              <path d="M66 136 L250 215"></path>
+              <path d="M66 284 L250 215"></path>
+              <path d="M382 122 L250 215"></path>
+            </g>
+            <!-- Gaussian splat cluster -->
+            <g fill="#A8B49A">
+              <ellipse cx="250" cy="215" rx="34" ry="22" opacity="0.28" transform="rotate(-18 250 215)"></ellipse>
+              <ellipse cx="235" cy="208" rx="18" ry="11" opacity="0.45" transform="rotate(22 235 208)"></ellipse>
+              <ellipse cx="266" cy="222" rx="20" ry="12" opacity="0.4" transform="rotate(-30 266 222)"></ellipse>
+              <circle cx="250" cy="215" r="5" fill="#F4F1E9"></circle>
+            </g>
+            <circle r="3" fill="#F4F1E9">
+              <animateMotion dur="2.4s" repeatCount="indefinite" path="M66 136 L250 215" />
+            </circle>
+            <circle r="3" fill="#A8B49A">
+              <animateMotion dur="2.9s" repeatCount="indefinite" path="M66 284 L250 215" />
+            </circle>
+            <text x="206" y="330" fill="#F4F1E9" fill-opacity="0.7" font-family="IBM Plex Mono" font-size="10">depth-regularized splats</text>
+            <text x="0" y="396" fill="#A9C6D8" font-family="IBM Plex Mono" font-size="10" letter-spacing="1">NOVEL VIEW SYNTHESIS · SPARSE PRIORS</text>
+          </svg>`
+      },
+      isl: {
+        kicker: "03 — Computer Vision & Accessibility",
+        title: "Indian Sign Language Recognition",
+        summary: "End-to-end sign language recognition built around custom-collected gesture data and real-time visual classification.",
+        tags: ["Vision", "Data collection", "ML"],
+        problem: "Public sign language benchmarks heavily under-represent Indian Sign Language (ISL) and often fail under varied lighting, skin tones, and cluttered indoor backgrounds.",
+        highlights: [
+          "Collected and curated a multi-subject ISL gesture dataset from scratch",
+          "Combined hand-landmark extraction with lightweight spatial-temporal features",
+          "Optimized inference pipeline for low-latency webcam recognition"
+        ]
+      },
+      bias: {
+        kicker: "04 — Published Research · IEEE ICDSINC 2025",
+        title: "Bias in Language Models",
+        summary: "Auditing and explaining demographic and semantic bias patterns in pretrained language models using XAI.",
+        tags: ["NLP", "XAI", "IEEE ICDSINC 2025"],
+        problem: "Benchmark scores alone hide *why* a language model leans toward stereotypical completions, making targeted mitigation difficult.",
+        highlights: [
+          "Published at IEEE ICDSINC 2025",
+          "Applied explainability (XAI) attribution across token and layer activations",
+          "Benchmarked bias sensitivity across structured counterfactual prompts"
+        ]
+      },
+      fashion: {
+        kicker: "05 — Multimodal AI",
+        title: "Fashion Trend Forecasting",
+        summary: "Pairing object detection with vision-language embeddings to spot and forecast emerging apparel styles.",
+        tags: ["Multimodal AI", "YOLO + CLIP"],
+        problem: "Traditional trend tracking relies on manual tagging, which lags behind rapid visual shifts across lookbooks and social feeds.",
+        highlights: [
+          "Used YOLO to localize garments, silhouettes, and accessories cleanly",
+          "Projected crops into CLIP embedding space for zero-shot attribute clustering",
+          "Tracked cluster velocity over time to surface rising visual motifs"
+        ]
+      },
+      genai: {
+        kicker: "06 — Applied LLMs & Reliability",
+        title: "GenAI Business Insights",
+        summary: "Natural-language-to-SQL analytics assistant built with strict schema grounding and execution guardrails.",
+        tags: ["LLMs", "SQL", "Guardrails"],
+        problem: "Free-form LLM SQL generation frequently hallucinates table joins or risks unsafe queries when connected to production databases.",
+        highlights: [
+          "Schema-aware prompt grounding with explicit foreign-key context",
+          "Deterministic SQL AST validation + read-only sandbox guardrails",
+          "Human-readable query explanations alongside charted results"
+        ]
+      }
+    };
+
+    // ---------- NAV SCROLL THEME & ACTIVE LINK ----------
+    const siteNav = document.getElementById("siteNav");
+    const heroSection = document.querySelector(".hero");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const observedSections = ["work", "ach", "people", "about"].map(id => document.getElementById(id));
+
+    function updateNavTheme() {
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      if (heroBottom < 110) {
+        siteNav.classList.add("is-light");
+      } else {
+        siteNav.classList.remove("is-light");
+      }
+
+      let currentId = "";
+      for (const sec of observedSections) {
+        if (!sec) continue;
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 180 && rect.bottom >= 140) {
+          currentId = sec.id;
+          break;
+        }
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.dataset.nav === currentId);
+      });
+    }
+
+    window.addEventListener("scroll", updateNavTheme, { passive: true });
+    updateNavTheme();
+
+    // ---------- MOBILE DRAWER ----------
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+
+    function setDrawer(open) {
+      mobileDrawer.classList.toggle("open", open);
+      mobileDrawer.setAttribute("aria-hidden", String(!open));
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "Close" : "Menu";
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.contains("open");
+      setDrawer(!isOpen);
+    });
+
+    document.querySelectorAll(".drawer-link").forEach(link => {
+      link.addEventListener("click", () => setDrawer(false));
+    });
+
+    // ---------- FEATURED WORK SWITCHER ----------
+    const featureOrder = ["gpu", "nerf"];
+    let currentFeatureIdx = 0;
+
+    const featureCard = document.getElementById("featureCard");
+    const fcKicker = document.getElementById("fcKicker");
+    const fcTitle = document.getElementById("fcTitle");
+    const fcDesc = document.getElementById("fcDesc");
+    const fcTags = document.getElementById("fcTags");
+    const fcVisual = document.getElementById("fcVisual");
+    const fcOpenBtn = document.getElementById("fcOpenBtn");
+    const featureCounter = document.getElementById("featureCounter");
+    const tabs = document.querySelectorAll(".work-tab");
+
+    function switchFeature(key) {
+      const idx = featureOrder.indexOf(key);
+      if (idx === -1 || idx === currentFeatureIdx) return;
+      currentFeatureIdx = idx;
+      const data = PROJECTS[key];
+
+      tabs.forEach(tab => {
+        const active = tab.dataset.project === key;
+        tab.setAttribute("aria-selected", String(active));
+      });
+
+      featureCard.classList.add("is-switching");
+      setTimeout(() => {
+        fcKicker.textContent = data.kicker;
+        fcTitle.textContent = data.title;
+        fcDesc.textContent = data.summary;
+        fcTags.textContent = data.tags.join(" · ");
+        fcVisual.innerHTML = data.svg;
+        fcOpenBtn.dataset.project = key;
+        featureCard.setAttribute("aria-labelledby", "tab-" + key);
+        featureCounter.textContent = `${idx + 1} / ${featureOrder.length}`;
+        featureCard.classList.remove("is-switching");
+      }, 160);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => switchFeature(tab.dataset.project));
+    });
+
+    document.getElementById("prevFeature").addEventListener("click", () => {
+      const next = (currentFeatureIdx - 1 + featureOrder.length) % featureOrder.length;
+      switchFeature(featureOrder[next]);
+    });
+
+    document.getElementById("nextFeature").addEventListener("click", () => {
+      const next = (currentFeatureIdx + 1) % featureOrder.length;
+      switchFeature(featureOrder[next]);
+    });
+
+    // ---------- MODALS (PROJECT BRIEF & RESUME) ----------
+    const projectModal = document.getElementById("projectModal");
+    const resumeModal = document.getElementById("resumeModal");
+
+    function openProjectModal(key) {
+      const p = PROJECTS[key];
+      if (!p) return;
+      document.getElementById("modalKicker").textContent = p.kicker;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalSummary").textContent = p.summary;
+      document.getElementById("modalProblem").textContent = p.problem;
+      document.getElementById("modalHighlights").innerHTML = p.highlights
+        .map(item => `<li>${item}</li>`)
+        .join("");
+      document.getElementById("modalTags").innerHTML = p.tags
+        .map(tag => `<span class="m tag-pill">${tag}</span>`)
+        .join("");
+
+      projectModal.classList.add("open");
+      projectModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeProjectModal").focus();
+    }
+
+    function openResumeModal() {
+      setDrawer(false);
+      resumeModal.classList.add("open");
+      resumeModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeResumeModal").focus();
+    }
+
+    function closeAllModals() {
+      [projectModal, resumeModal].forEach(m => {
+        m.classList.remove("open");
+        m.setAttribute("aria-hidden", "true");
+      });
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-project].row, #fcOpenBtn").forEach(btn => {
+      btn.addEventListener("click", () => openProjectModal(btn.dataset.project));
+    });
+
+    document.getElementById("openResumeBtn").addEventListener("click", openResumeModal);
+    document.getElementById("openResumeMobileBtn").addEventListener("click", openResumeModal);
+    document.getElementById("openResumeFooterBtn").addEventListener("click", openResumeModal);
+
+    document.getElementById("closeProjectModal").addEventListener("click", closeAllModals);
+    document.getElementById("closeResumeModal").addEventListener("click", closeAllModals);
+
+    [projectModal, resumeModal].forEach(modal => {
+      modal.addEventListener("click", e => {
+        if (e.target === modal) closeAllModals();
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeAllModals();
+        setDrawer(false);
+      }
+    });
+
+    // ---------- COPY EMAIL ----------
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      const email = "sdofficial005@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = "Copied to clipboard ✓";
+      } catch {
+        copyBtn.textContent = email;
+      }
+      setTimeout(() => {
+        copyBtn.textContent = "Copy " + email;
+      }, 2400);
+    });
+
+    // ---------- SCROLL REVEAL ----------
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add("is-visible"));
+    }
+
+    // ---------- YEAR ----------
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
